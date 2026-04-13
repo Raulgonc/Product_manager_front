@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'SUBSTITUA_PELA_URL_DO_RAILWAY',
+  apiUrl: 'https://project-management-production-6686.up.railway.app',
 };
