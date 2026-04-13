@@ -1,0 +1,183 @@
+// =========================================
+// Estilos do Header — Estética Y2K
+// Paleta principal: Branco + Verde
+// Referência de tela: 1440px de largura
+// =========================================
+
+.y2k-header {
+  width: 100%;
+
+  // Fundo branco com leve gradiente para dar profundidade Y2K
+  background: linear-gradient(180deg, #ffffff 0%, #f0faf2 60%, #e0f5e8 100%);
+
+  // Borda inferior verde + sombra em camadas (efeito bevel clássico)
+  border-bottom: 2px solid #a8e6bc;
+  box-shadow:
+    inset 0 1px 0 #ffffff,        // brilho interno no topo
+    0 2px 0 #5cb87a,              // linha de sombra verde sólida
+    0 3px 8px rgba(0, 0, 0, 0.12); // sombra difusa
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center; // mantém o logo centralizado
+  position: relative;      // âncora para o user-area usar position: absolute
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 72px;
+}
+
+// ---- Logo ----
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  user-select: none;
+
+  .logo-icon {
+    font-size: 1.8rem;
+    color: #2d8a4e;
+    filter: drop-shadow(0 1px 0 #fff);
+  }
+
+  .logo-text {
+    font-family: 'VT323', monospace; // fonte pixelada Y2K
+    font-size: 2.6rem;
+    color: #1a6635;
+    text-shadow:
+      2px 2px 0 #fff,
+      -1px -1px 0 rgba(0, 0, 0, 0.08);
+    letter-spacing: 3px;
+  }
+}
+
+// ---- Área do usuário (direita) ----
+// position: absolute para não deslocar o logo do centro
+.user-area {
+  position: absolute;
+  right: 2rem;
+  display: flex;
+  align-items: center;
+}
+
+// Wrapper que empilha o form e a mensagem de erro
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+// Mensagem de erro exibida abaixo do formulário
+.login-error {
+  font-family: 'VT323', monospace;
+  font-size: 0.8rem;
+  color: #cc0000;
+  background: rgba(255,255,255,0.85);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+// ---- Formulário de login (estado: não logado) ----
+.login-box {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.login-input {
+  font-family: 'VT323', monospace;
+  font-size: 1rem;
+  color: #1a6635;
+  background: #ffffff;
+  border: 1px solid #5cb87a;
+  border-radius: 3px;
+  padding: 0.2rem 0.5rem;
+  width: 90px;
+  outline: none;
+
+  // Borda interna escura + borda externa clara = bevel invertido (campo "afundado")
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.15);
+
+  &::placeholder {
+    color: #8abf9a;
+  }
+
+  &:focus {
+    border-color: #2d8a4e;
+    box-shadow: inset 1px 1px 2px rgba(0,0,0,0.15), 0 0 0 2px rgba(45, 138, 78, 0.2);
+  }
+}
+
+.login-btn {
+  font-family: 'VT323', monospace;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  color: #fff;
+  background: linear-gradient(180deg, #4dbf6e 0%, #2d8a4e 100%);
+  border: 1px solid #1a6635;
+  border-radius: 3px;
+  padding: 0.2rem 0.75rem;
+  cursor: pointer;
+
+  // Bevel clássico Y2K no botão
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    0 2px 0 #1a6635;
+
+  &:hover {
+    background: linear-gradient(180deg, #5fd080 0%, #3da060 100%);
+  }
+
+  &:active {
+    // Simula o botão sendo pressionado
+    box-shadow: inset 0 2px 3px rgba(0,0,0,0.2);
+    transform: translateY(1px);
+  }
+}
+
+// ---- Info do usuário (estado: logado) ----
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem;
+  background: linear-gradient(180deg, #f0faf2 0%, #e0f5e8 100%);
+  border: 1px solid #5cb87a;
+  border-radius: 4px;
+  padding: 0.2rem 0.6rem;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 0 #5cb87a;
+}
+
+// Indicador de status online
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2d8a4e;
+  box-shadow: 0 0 6px #4dbf6e; // glow verde
+  display: inline-block;
+}
+
+.username {
+  color: #1a6635;
+  text-shadow: 1px 1px 0 #fff;
+}
+
+// Botão de logout discreto
+.logout-btn {
+  font-size: 0.7rem;
+  color: #8abf9a;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 0.1rem;
+  line-height: 1;
+
+  &:hover {
+    color: #c0392b;
+  }
+}

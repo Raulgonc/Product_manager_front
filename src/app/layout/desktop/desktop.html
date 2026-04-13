@@ -1,0 +1,17 @@
+<!-- =========================================
+     Área de trabalho — RGOVision
+     Ícones com imagens do /public posicionados sobre o wallpaper.
+     Cada ícone abre um módulo via rota Angular.
+     ========================================= -->
+
+<div class="desktop-icons">
+  @for (icon of icons; track icon.label) {
+
+    <button class="desktop-icon" (click)="open(icon)">
+      <!-- Imagem do ícone carregada do /public -->
+      <img class="icon-image" [src]="icon.image" [alt]="icon.label" />
+      <span class="icon-label">{{ icon.label }}</span>
+    </button>
+
+  }
+</div>

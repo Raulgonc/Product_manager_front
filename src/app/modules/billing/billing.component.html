@@ -1,0 +1,100 @@
+<!-- Billing — lista + formulário de criação com itens -->
+
+<div class="mod-container">
+
+  <div class="mod-toolbar">
+    <span class="mod-count">{{ invoices().length }} fatura(s)</span>
+    @if (!showForm()) {
+      <button class="mod-btn-new" (click)="openForm()">+ Nova Fatura</button>
+    } @else {
+      <button class="mod-btn-cancel" (click)="showForm.set(false)">← Voltar</button>
+    }
+  </div>
+
+  @if (showForm()) {
+    <form class="mod-form" (ngSubmit)="submit()">
+      <div class="form-row">
+        <label>Cliente *</label>
+        <select [(ngModel)]="form.clientId" name="clientId">
+          <option value="">Selecione um cliente...</option>
+          @for (c of clients(); track c.id) { <option [value]="c.id">{{ c.name }}</option> }
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Projeto</label>
+        <select [(ngModel)]="form.projectId" name="projectId">
+          <option value="">Nenhum</option>
+          @for (p of projects(); track p.id) { <option [value]="p.id">{{ p.name }}</option> }
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Vencimento</label>
+        <input type="date" [(ngModel)]="form.dueDate" name="dueDate" />
+      </div>
+      <div class="form-row">
+        <label>Observações</label>
+        <textarea [(ngModel)]="form.notes" name="notes" rows="2" placeholder="Notas..."></textarea>
+      </div>
+
+      <!-- Itens da fatura -->
+      <div class="form-items-header">
+        <span>Itens da Fatura</span>
+        <button type="button" class="mod-btn-add-item" (click)="addItem()">+ Item</button>
+      </div>
+      @for (item of items(); track $index) {
+        <div class="form-item-row">
+          <input type="text"   [(ngModel)]="item.description" [name]="'desc_'+$index"  placeholder="Descrição" class="item-desc" />
+          <input type="number" [(ngModel)]="item.quantity"    [name]="'qty_'+$index"   placeholder="Qtd" min="1" class="item-qty" />
+          <input type="number" [(ngModel)]="item.unitPrice"   [name]="'price_'+$index" placeholder="Valor unit." min="0" step="0.01" class="item-price" />
+          <span class="item-total">R$ {{ (item.quantity * item.unitPrice).toFixed(2) }}</span>
+          @if (items().length > 1) {
+            <button type="button" class="item-remove" (click)="removeItem($index)">✕</button>
+          }
+        </div>
+      }
+
+      <!-- No modo edição mostra só status — API não permite editar itens -->
+      @if (editingId()) {
+        <div class="form-row">
+          <label>Status</label>
+          <select [(ngModel)]="form.status" name="status">
+            @for (s of statuses; track s) { <option [value]="s">{{ statusLabel(s) }}</option> }
+          </select>
+        </div>
+      }
+      @if (formError()) { <p class="mod-error">{{ formError() }}</p> }
+      <button class="mod-btn-submit" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Salvando...' : editingId() ? 'Salvar Alterações' : 'Criar Fatura' }}
+      </button>
+    </form>
+  }
+
+  @if (!showForm()) {
+    @if (loading()) { <p class="mod-loading">Carregando...</p> }
+    @if (error())   { <p class="mod-error">{{ error() }}</p> }
+    @if (!loading() && invoices().length === 0) { <p class="mod-empty">Nenhuma fatura cadastrada.</p> }
+    @if (!loading() && invoices().length > 0) {
+      <table class="mod-table">
+        <thead><tr><th>Cliente</th><th>Projeto</th><th>Valor</th><th>Vencimento</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          @for (i of invoices(); track i.id) {
+            <tr>
+              <td class="td-name">{{ i.client?.name ?? '—' }}</td>
+              <td>{{ i.project?.name ?? '—' }}</td>
+              <td>{{ formatCurrency(i.totalAmount) }}</td>
+              <td>{{ i.dueDate ? (i.dueDate | slice:0:10) : '—' }}</td>
+              <td><span class="badge badge-inv-{{ i.status }}">{{ statusLabel(i.status) }}</span></td>
+              <td class="td-actions">
+                @if (isAdmin) {
+                  <button class="action-btn edit" (click)="openEdit(i)" title="Editar">✎</button>
+                }
+                <button class="action-btn delete" (click)="delete(i.id)" title="Excluir">✕</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+
+</div>

@@ -1,0 +1,95 @@
+// =========================================
+// Estilos da Sidebar — Estética Y2K
+// Paleta: branco + verde
+// Largura fixa de 200px — parceiro do layout em grid no app.scss
+// =========================================
+
+.y2k-sidebar {
+  width: 200px;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  // Fundo branco com leve toque verde — continuação visual do header
+  background: linear-gradient(180deg, #f8fefb 0%, #f0faf3 100%);
+
+  // Borda direita com efeito bevel (claro em cima, escuro em baixo)
+  border-right: 1px solid #a8e6bc;
+  box-shadow:
+    inset -1px 0 0 #ffffff,     // brilho interno à esquerda da borda
+    2px 0 6px rgba(0,0,0,0.08); // sombra externa suave
+}
+
+// ---- Rótulo de seção ----
+.sidebar-section-label {
+  font-family: 'VT323', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #8abf9a;
+  padding: 1.25rem 1.25rem 0.5rem;
+  user-select: none;
+}
+
+// ---- Navegação ----
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0 0.6rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #2d6e47;
+  font-family: 'VT323', monospace;
+  font-size: 1.15rem;
+  letter-spacing: 0.5px;
+  border: 1px solid transparent;
+  transition: all 0.1s ease;
+
+  &:hover {
+    background: linear-gradient(180deg, #e8f8ee 0%, #d4f0de 100%);
+    border-color: #a8e6bc #7dcfa0 #7dcfa0 #a8e6bc; // bevel no hover
+    color: #1a6635;
+  }
+
+  // Estado ativo — rota atual selecionada
+  &.active {
+    background: linear-gradient(180deg, #d4f0de 0%, #b8e8ca 100%);
+    border-color: #7dcfa0 #a8e6bc #a8e6bc #7dcfa0; // bevel invertido (afundado)
+    color: #1a6635;
+    font-weight: bold;
+
+    .nav-icon {
+      color: #2d8a4e;
+    }
+  }
+}
+
+.nav-icon {
+  font-size: 1rem;
+  color: #5cb87a;
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0; // impede que o ícone encolha em telas menores
+}
+
+.nav-label {
+  flex: 1;
+}
+
+// ---- Rodapé ----
+.sidebar-footer {
+  margin-top: auto; // empurra para o fundo da sidebar
+  padding: 1rem 1.25rem;
+  font-family: 'VT323', monospace;
+  font-size: 0.8rem;
+  color: #b0d4bc;
+  border-top: 1px solid #d4f0de;
+  text-align: center;
+}

@@ -1,0 +1,62 @@
+<!-- =========================================
+     Header global — RGOVision
+     Paleta: branco + verde Y2K
+     Estado não logado: formulário de login conectado ao AuthService
+     Estado logado: nome do usuário vindo da API
+     ========================================= -->
+
+<header class="y2k-header">
+  <div class="header-inner">
+
+    <!-- Logo centralizado -->
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">RGOVision</span>
+      <span class="logo-icon">◈</span>
+    </div>
+
+    <!-- Área direita: alterna entre formulário e usuário logado -->
+    <div class="user-area">
+
+      <!-- Estado: NÃO logado -->
+      @if (!currentUser()) {
+        <div class="login-wrapper">
+          <form class="login-box" (ngSubmit)="login()">
+            <input
+              class="login-input"
+              type="email"
+              placeholder="email"
+              [(ngModel)]="loginForm.email"
+              name="email"
+            />
+            <input
+              class="login-input"
+              type="password"
+              placeholder="senha"
+              [(ngModel)]="loginForm.password"
+              name="password"
+            />
+            <button class="login-btn" type="submit" [disabled]="loading()">
+              {{ loading() ? '...' : 'ENTRAR' }}
+            </button>
+          </form>
+          <!-- Erro de login exibido abaixo do formulário -->
+          @if (errorMsg()) {
+            <span class="login-error">{{ errorMsg() }}</span>
+          }
+        </div>
+      }
+
+      <!-- Estado: LOGADO — nome vindo da API -->
+      @if (currentUser()) {
+        <div class="user-info">
+          <span class="status-dot"></span>
+          <span class="username">{{ currentUser()!.name }}</span>
+          <button class="logout-btn" (click)="logout()" title="Sair">✕</button>
+        </div>
+      }
+
+    </div>
+
+  </div>
+</header>

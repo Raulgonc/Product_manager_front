@@ -1,0 +1,34 @@
+// =========================================
+// Layout base da aplicação RGOVision
+// Estrutura: header fixo no topo + área de trabalho com wallpaper
+// =========================================
+
+// Remove margens e paddings padrão do browser
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+// Janela minimizada — oculta visualmente mas mantida no DOM (preserva estado)
+.hidden {
+  display: none !important;
+}
+
+// Área de trabalho abaixo do header
+// position: relative é necessário para os ícones do desktop usarem position: absolute
+.app-body {
+  display: flex;
+  height: calc(100vh - 72px - 44px); // 72px header + 44px taskbar
+  position: relative;
+
+  // Wallpaper cobre toda a área de trabalho
+  background-image: url('/BG.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}

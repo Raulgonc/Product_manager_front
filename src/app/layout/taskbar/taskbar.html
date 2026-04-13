@@ -1,0 +1,61 @@
+<!-- =========================================
+     Taskbar — RGOVision
+     Estrutura: [Botão Start] | [janelas abertas] | [relógio]
+     ========================================= -->
+
+<!-- Overlay invisível para fechar o menu ao clicar fora -->
+@if (menuOpen()) {
+  <div class="menu-overlay" (click)="closeMenu()"></div>
+}
+
+<!-- Menu Start — abre acima da taskbar -->
+@if (menuOpen()) {
+  <div class="start-menu">
+    <div class="start-menu-header">
+      <span class="start-menu-title">RGOVision</span>
+    </div>
+    <div class="start-menu-items">
+      @for (win of ws.windows(); track win.id) {
+        <button class="start-menu-item" (click)="ws.restore(win.id); closeMenu()">
+          <img [src]="win.icon" [alt]="win.title" class="menu-icon" />
+          {{ win.title }}
+        </button>
+      }
+      @if (ws.windows().length === 0) {
+        <span class="start-menu-empty">Nenhuma janela aberta</span>
+      }
+    </div>
+  </div>
+}
+
+<div class="taskbar">
+
+  <!-- Botão Start com ícone triângulo+círculo -->
+  <button class="start-btn" (click)="toggleMenu()" [class.active]="menuOpen()">
+    <span class="start-icon">▲</span>
+    <span class="start-label">START</span>
+  </button>
+
+  <!-- Divisor -->
+  <div class="taskbar-divider"></div>
+
+  <!-- Lista de janelas abertas — cada uma vira um item na taskbar -->
+  <div class="taskbar-windows">
+    @for (win of ws.windows(); track win.id) {
+      <button
+        class="taskbar-item"
+        [class.minimized]="win.minimized"
+        (click)="ws.toggle(win.id)"
+      >
+        <img [src]="win.icon" [alt]="win.title" class="taskbar-icon" />
+        <span class="taskbar-label">{{ win.title }}</span>
+      </button>
+    }
+  </div>
+
+  <!-- Relógio no canto direito -->
+  <div class="taskbar-clock">
+    {{ ws.windows().length }} janela(s)
+  </div>
+
+</div>

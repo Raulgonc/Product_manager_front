@@ -1,0 +1,163 @@
+// =========================================
+// Janela estilo Windows 98 — Estética Y2K
+// Paleta: branco + verde, bordas bevel clássicas
+// =========================================
+
+.win98-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  min-width: 380px;
+  min-height: 240px;
+
+  // Bevel clássico Windows 98
+  border-top:    2px solid #e0f5e8;
+  border-left:   2px solid #e0f5e8;
+  border-right:  2px solid #2d8a4e;
+  border-bottom: 2px solid #2d8a4e;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.35);
+  background: #f8fefb;
+
+  &.maximized {
+    border: none;
+    box-shadow: none;
+  }
+}
+
+// ---- Barra de título ----
+// z-index alto garante que os botões fiquem sempre acima de qualquer conteúdo
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.4rem;
+  height: 28px;
+  cursor: move;
+  user-select: none;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 20; // sempre acima do window-body e qualquer overlay
+
+  background: linear-gradient(90deg, #2d8a4e 0%, #4dbf6e 60%, #2d8a4e 100%);
+}
+
+.title-left {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  overflow: hidden;
+}
+
+.title-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.title-text {
+  font-family: 'VT323', monospace;
+  font-size: 1rem;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ---- Botões ----
+.title-buttons {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 21; // acima da própria title-bar para garantir clique
+}
+
+.win-btn {
+  width: 18px;
+  height: 18px;
+  font-size: 0.6rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #1a6635;
+  background: linear-gradient(180deg, #e0f5e8 0%, #b8e8ca 100%);
+  border-top:    1px solid #ffffff;
+  border-left:   1px solid #ffffff;
+  border-right:  1px solid #2d8a4e;
+  border-bottom: 1px solid #2d8a4e;
+
+  &:hover {
+    background: linear-gradient(180deg, #f0faf3 0%, #d4f0de 100%);
+  }
+
+  &:active {
+    border-top:    1px solid #2d8a4e;
+    border-left:   1px solid #2d8a4e;
+    border-right:  1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+  }
+
+  &.close:hover {
+    background: linear-gradient(180deg, #ff6b6b 0%, #cc0000 100%);
+    color: #ffffff;
+  }
+}
+
+// ---- Linha decorativa ----
+.title-bar-shadow {
+  height: 2px;
+  background: linear-gradient(90deg, #1a6635 0%, #a8e6bc 50%, #1a6635 100%);
+  flex-shrink: 0;
+}
+
+// ---- Corpo da janela ----
+.window-body {
+  flex: 1;
+  overflow: auto;
+  padding: 1rem;
+  background: #ffffff;
+  position: relative;
+  z-index: 1;
+}
+
+.placeholder {
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+  color: #8abf9a;
+}
+
+// ---- Handle de resize ----
+// Área clicável grande (24px) para facilitar o arraste
+.resize-handle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  cursor: nwse-resize;
+  z-index: 200; // acima de tudo na janela
+
+  background-image: radial-gradient(circle, #5cb87a 1.5px, transparent 1.5px);
+  background-size: 5px 5px;
+  background-position: bottom right;
+  opacity: 0.8;
+}
+
+// Desativa seleção de texto na página inteira durante drag/resize
+:host.interacting {
+  user-select: none;
+}
+
+:host.interacting * {
+  cursor: grabbing !important;
+}
+
+:host.interacting .resize-handle {
+  cursor: nwse-resize !important;
+}

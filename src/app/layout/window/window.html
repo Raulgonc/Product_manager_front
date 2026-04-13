@@ -1,0 +1,47 @@
+<!-- =========================================
+     Janela estilo Windows 98 — RGOVision
+     Recebe [win] com id, title e icon do app.html
+     ========================================= -->
+
+<div class="win98-window" [ngStyle]="windowStyle" [class.maximized]="isMaximized()">
+
+  <!-- Barra de título: mousedown inicia drag -->
+  <!-- stopPropagation nos botões impede que o mousedown chegue aqui -->
+  <div class="title-bar" (mousedown)="startDrag($event)">
+
+    <div class="title-left">
+      <img class="title-icon" [src]="win.icon" [alt]="win.title" />
+      <span class="title-text">{{ win.title }}</span>
+    </div>
+
+    <!-- mousedown.stop impede que o drag seja ativado ao clicar nos botões -->
+    <div class="title-buttons" (mousedown)="$event.stopPropagation()">
+      <button class="win-btn minimize" (click)="minimize()" title="Minimizar">_</button>
+      <button class="win-btn maximize" (click)="toggleMaximize()" [title]="isMaximized() ? 'Restaurar' : 'Maximizar'">
+        @if (isMaximized()) { ❐ } @else { □ }
+      </button>
+      <button class="win-btn close" (click)="close()" title="Fechar">✕</button>
+    </div>
+
+  </div>
+
+  <!-- Linha decorativa Y2K abaixo do título -->
+  <div class="title-bar-shadow"></div>
+
+  <!-- Conteúdo da janela — renderiza o módulo correto pelo título -->
+  <div class="window-body">
+    @switch (win.title) {
+      @case ('Projects') { <app-projects /> }
+      @case ('Tasks')    { <app-tasks /> }
+      @case ('Clients')  { <app-clients /> }
+      @case ('Leads')    { <app-leads /> }
+      @case ('Billing')  { <app-billing /> }
+    }
+  </div>
+
+  <!-- Handle de resize no canto inferior direito — só no modo janela -->
+  @if (!isMaximized()) {
+    <div class="resize-handle" (mousedown)="startResize($event)"></div>
+  }
+
+</div>

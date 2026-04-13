@@ -1,0 +1,31 @@
+<!-- =========================================
+     Sidebar de navegação — RGOVision
+     Paleta: branco + verde Y2K
+     Cada item usa routerLinkActive para destacar a rota ativa
+     ========================================= -->
+
+<aside class="y2k-sidebar">
+
+  <!-- Rótulo da seção de navegação -->
+  <div class="sidebar-section-label">MENU</div>
+
+  <!-- Lista de itens de navegação gerada pelo navItems do .ts -->
+  <nav class="sidebar-nav">
+    @for (item of navItems; track item.path) {
+      <a
+        class="nav-item"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+      >
+        <span class="nav-icon">{{ item.icon }}</span>
+        <span class="nav-label">{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <!-- Rodapé da sidebar com versão do sistema -->
+  <div class="sidebar-footer">
+    <span>v0.1.0</span>
+  </div>
+
+</aside>

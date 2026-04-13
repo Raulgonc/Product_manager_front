@@ -1,0 +1,87 @@
+<!-- Tasks — lista + formulário de criação -->
+
+<div class="mod-container">
+
+  <div class="mod-toolbar">
+    <span class="mod-count">{{ tasks().length }} tarefa(s)</span>
+    @if (!showForm()) {
+      <button class="mod-btn-new" (click)="openForm()">+ Nova Tarefa</button>
+    } @else {
+      <button class="mod-btn-cancel" (click)="showForm.set(false)">← Voltar</button>
+    }
+  </div>
+
+  @if (showForm()) {
+    <form class="mod-form" (ngSubmit)="submit()">
+      <div class="form-row">
+        <label>Título *</label>
+        <input type="text" [(ngModel)]="form.title" name="title" placeholder="Título da tarefa" />
+      </div>
+      <div class="form-row">
+        <label>Projeto *</label>
+        <select [(ngModel)]="form.projectId" name="projectId">
+          <option value="">Selecione um projeto...</option>
+          @for (p of projects(); track p.id) { <option [value]="p.id">{{ p.name }}</option> }
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Prioridade</label>
+        <select [(ngModel)]="form.priority" name="priority">
+          @for (p of priorities; track p) { <option [value]="p">{{ p }}</option> }
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Descrição</label>
+        <textarea [(ngModel)]="form.description" name="description" rows="3" placeholder="Descrição..."></textarea>
+      </div>
+      <div class="form-row">
+        <label>Prazo</label>
+        <input type="date" [(ngModel)]="form.deadline" name="deadline" />
+      </div>
+      @if (formError()) { <p class="mod-error">{{ formError() }}</p> }
+      @if (editingId()) {
+        <div class="form-row">
+          <label>Status</label>
+          <select [(ngModel)]="form.status" name="status">
+            @for (s of statuses; track s) { <option [value]="s">{{ statusLabel(s) }}</option> }
+          </select>
+        </div>
+      }
+      <button class="mod-btn-submit" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Salvando...' : editingId() ? 'Salvar Alterações' : 'Criar Tarefa' }}
+      </button>
+    </form>
+  }
+
+  @if (!showForm()) {
+    @if (loading()) { <p class="mod-loading">Carregando...</p> }
+    @if (error())   { <p class="mod-error">{{ error() }}</p> }
+    @if (!loading() && tasks().length === 0) { <p class="mod-empty">Nenhuma tarefa cadastrada.</p> }
+    @if (!loading() && tasks().length > 0) {
+      <table class="mod-table">
+        <thead><tr><th>Título</th><th>Projeto</th><th>Prioridade</th><th>Status</th><th>Prazo</th><th></th></tr></thead>
+        <tbody>
+          @for (t of tasks(); track t.id) {
+            <tr>
+              <td class="td-name">{{ t.title }}</td>
+              <td>{{ t.project?.name ?? '—' }}</td>
+              <td><span class="badge badge-priority-{{ t.priority }}">{{ priorityLabel(t.priority) }}</span></td>
+              <td><span class="badge badge-{{ t.status }}">{{ statusLabel(t.status) }}</span></td>
+              <td>{{ t.deadline ? (t.deadline | slice:0:10) : '—' }}</td>
+              <td class="td-actions">
+                @if (isAdmin) {
+                  <button class="action-btn edit" (click)="openEdit(t)" title="Editar">✎</button>
+                }
+                @if (t.status !== 'DONE') {
+                  <button class="action-btn complete" (click)="complete(t.id)" title="Concluir">✔</button>
+                }
+                <button class="action-btn delete" (click)="delete(t.id)" title="Excluir">✕</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+
+</div>

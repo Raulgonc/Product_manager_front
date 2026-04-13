@@ -1,0 +1,81 @@
+<!-- Leads — lista + formulário de criação -->
+
+<div class="mod-container">
+
+  <div class="mod-toolbar">
+    <span class="mod-count">{{ leads().length }} lead(s)</span>
+    @if (!showForm()) {
+      <button class="mod-btn-new" (click)="openForm()">+ Novo Lead</button>
+    } @else {
+      <button class="mod-btn-cancel" (click)="showForm.set(false)">← Voltar</button>
+    }
+  </div>
+
+  @if (showForm()) {
+    <form class="mod-form" (ngSubmit)="submit()">
+      <div class="form-row">
+        <label>Nome *</label>
+        <input type="text" [(ngModel)]="form.name" name="name" placeholder="Nome do lead" />
+      </div>
+      <div class="form-row">
+        <label>Email *</label>
+        <input type="email" [(ngModel)]="form.email" name="email" placeholder="email@exemplo.com" />
+      </div>
+      <div class="form-row">
+        <label>Telefone</label>
+        <input type="text" [(ngModel)]="form.phone" name="phone" placeholder="(11) 99999-9999" />
+      </div>
+      <div class="form-row">
+        <label>Empresa</label>
+        <input type="text" [(ngModel)]="form.company" name="company" placeholder="Nome da empresa" />
+      </div>
+      <div class="form-row">
+        <label>Origem</label>
+        <select [(ngModel)]="form.source" name="source">
+          <option value="">Selecione...</option>
+          @for (s of sources; track s) { <option [value]="s">{{ s }}</option> }
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Observações</label>
+        <textarea [(ngModel)]="form.notes" name="notes" rows="3" placeholder="Notas adicionais..."></textarea>
+      </div>
+      @if (formError()) { <p class="mod-error">{{ formError() }}</p> }
+      <button class="mod-btn-submit" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Salvando...' : editingId() ? 'Salvar Alterações' : 'Criar Lead' }}
+      </button>
+    </form>
+  }
+
+  @if (!showForm()) {
+    @if (loading()) { <p class="mod-loading">Carregando...</p> }
+    @if (error())   { <p class="mod-error">{{ error() }}</p> }
+    @if (!loading() && leads().length === 0) { <p class="mod-empty">Nenhum lead cadastrado.</p> }
+    @if (!loading() && leads().length > 0) {
+      <table class="mod-table">
+        <thead><tr><th>Nome</th><th>Email</th><th>Empresa</th><th>Origem</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          @for (l of leads(); track l.id) {
+            <tr>
+              <td class="td-name">{{ l.name }}</td>
+              <td>{{ l.email }}</td>
+              <td>{{ l.company ?? '—' }}</td>
+              <td>{{ l.source ?? '—' }}</td>
+              <td><span class="badge badge-lead-{{ l.status }}">{{ statusLabel(l.status) }}</span></td>
+              <td class="td-actions">
+                @if (isAdmin) {
+                  <button class="action-btn edit" (click)="openEdit(l)" title="Editar">✎</button>
+                }
+                @if (l.status !== 'WON' && l.status !== 'LOST') {
+                  <button class="action-btn convert" (click)="convert(l.id)" title="Converter em Cliente">⇒</button>
+                }
+                <button class="action-btn delete" (click)="delete(l.id)" title="Excluir">✕</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+
+</div>

@@ -1,0 +1,20 @@
+<!-- =========================================
+     Shell principal — RGOVision
+     Estrutura:
+       - Header fixo no topo
+       - app-body: wallpaper + ícones + janelas
+       - Footer/Taskbar fixo na base
+     ========================================= -->
+
+<app-header />
+
+<div class="app-body">
+  <app-desktop />
+
+  <!-- Janelas: [class.hidden] esconde a janela quando minimizada sem destruí-la -->
+  @for (win of ws.windows(); track win.id) {
+    <app-window [win]="win" [class.hidden]="win.minimized" />
+  }
+</div>
+
+<app-taskbar />

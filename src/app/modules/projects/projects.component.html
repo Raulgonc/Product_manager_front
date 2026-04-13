@@ -1,0 +1,86 @@
+<!-- Projects — lista + formulário de criação -->
+
+<div class="mod-container">
+
+  <div class="mod-toolbar">
+    <span class="mod-count">{{ projects().length }} projeto(s)</span>
+    @if (!showForm()) {
+      <button class="mod-btn-new" (click)="openForm()">+ Novo Projeto</button>
+    } @else {
+      <button class="mod-btn-cancel" (click)="showForm.set(false)">← Voltar</button>
+    }
+  </div>
+
+  @if (showForm()) {
+    <form class="mod-form" (ngSubmit)="submit()">
+      <div class="form-row">
+        <label>Nome *</label>
+        <input type="text" [(ngModel)]="form.name" name="name" placeholder="Nome do projeto" />
+      </div>
+      <div class="form-row">
+        <label>Cliente *</label>
+        <select [(ngModel)]="form.clientId" name="clientId">
+          <option value="">Selecione um cliente...</option>
+          @for (c of clients(); track c.id) { <option [value]="c.id">{{ c.name }}</option> }
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Descrição</label>
+        <textarea [(ngModel)]="form.description" name="description" rows="3" placeholder="Descrição do projeto..."></textarea>
+      </div>
+      <div class="form-row">
+        <label>Orçamento (R$)</label>
+        <input type="number" [(ngModel)]="form.budgetPlanned" name="budgetPlanned" placeholder="0.00" min="0" />
+      </div>
+      <div class="form-row">
+        <label>Prazo</label>
+        <input type="date" [(ngModel)]="form.deadline" name="deadline" />
+      </div>
+      @if (formError()) { <p class="mod-error">{{ formError() }}</p> }
+      <!-- Campo status só aparece no modo edição -->
+      @if (editingId()) {
+        <div class="form-row">
+          <label>Status</label>
+          <select [(ngModel)]="form.status" name="status">
+            @for (s of statuses; track s) { <option [value]="s">{{ statusLabel(s) }}</option> }
+          </select>
+        </div>
+      }
+      <button class="mod-btn-submit" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Salvando...' : editingId() ? 'Salvar Alterações' : 'Criar Projeto' }}
+      </button>
+    </form>
+  }
+
+  @if (!showForm()) {
+    @if (loading()) { <p class="mod-loading">Carregando...</p> }
+    @if (error())   { <p class="mod-error">{{ error() }}</p> }
+    @if (!loading() && projects().length === 0) { <p class="mod-empty">Nenhum projeto cadastrado.</p> }
+    @if (!loading() && projects().length > 0) {
+      <table class="mod-table">
+        <thead><tr><th>Nome</th><th>Cliente</th><th>Status</th><th>Prazo</th><th>Orçamento</th><th></th></tr></thead>
+        <tbody>
+          @for (p of projects(); track p.id) {
+            <tr>
+              <td class="td-name">{{ p.name }}</td>
+              <td>{{ p.client?.name ?? '—' }}</td>
+              <td><span class="badge badge-{{ p.status }}">{{ statusLabel(p.status) }}</span></td>
+              <td>{{ p.deadline ? (p.deadline | slice:0:10) : '—' }}</td>
+              <td>{{ p.budgetPlanned != null ? 'R$ ' + p.budgetPlanned : '—' }}</td>
+              <td class="td-actions">
+                @if (isAdmin) {
+                  <button class="action-btn edit" (click)="openEdit(p)" title="Editar">✎</button>
+                }
+                @if (p.status !== 'COMPLETED' && p.status !== 'CANCELLED') {
+                  <button class="action-btn complete" (click)="complete(p.id)" title="Concluir">✔</button>
+                }
+                <button class="action-btn delete" (click)="delete(p.id)" title="Excluir">✕</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+
+</div>
